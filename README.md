@@ -1,57 +1,46 @@
-# Library-with-Django
+# Library with Django
 
+Aplicación web hecha con **Django** para gestionar el catálogo de una librería: libros, autores, géneros, idiomas y ejemplares, con el estado de préstamo de cada ejemplar.
 
-<img src = "img/libreria.png" alt = "Libreria">
-Librería Django
-Librería Django es una aplicación web que permite gestionar una librería online. Con esta aplicación, puedes crear, editar, borrar y consultar libros, autores, géneros y editoriales. También puedes realizar préstamos y devoluciones de libros, y ver el historial de tus operaciones.
+## Funcionalidades
 
-## Características
+- Listado, detalle y creación de **libros**, **autores**, **géneros** e **idiomas**.
+- Gestión de **ejemplares** (`Book_Instance`) con su estado: disponible, prestado, reservado o en mantenimiento, y la fecha de devolución.
+- Panel de administración de Django para gestionar todos los modelos.
 
-Utiliza el framework Django para el desarrollo web.
-Usa SQLite como base de datos.
-Implementa el patrón de diseño MVC (Modelo-Vista-Controlador).
-Tiene una interfaz de usuario sencilla y amigable.
-Incluye autenticación de usuarios y permisos de acceso.
-Tiene pruebas unitarias y de integración.
+## Tecnologías
 
-## Requisitos
+- Python 3
+- Django (vistas genéricas basadas en clases y plantillas)
+- SQLite
 
-- Python 3.9 o superior
-- Django 3.2 o superior
-- Pipenv o virtualenv
-- Instalación
-- Clona este repositorio en tu máquina local.
-- Crea un entorno virtual con Pipenv o virtualenv e instala las dependencias.
-- Ejecuta las migraciones para crear la base de datos.
-- Crea un superusuario para acceder al panel de administración.
-- Ejecuta el servidor de desarrollo.
-- git clone git@github.com:Victor050106/Library-with-Django.git
-- cd libreria-django
-- pipenv install
-- pipenv shell
-- python manage.py migrate
-- python manage.py createsuperuser
-- python manage.py runserver
+## Estructura
 
-## Uso
+```
+├── locallibrary/      # Configuración del proyecto Django
+└── catalog/           # App principal
+    ├── models/        # Author, Book, BookInstance, Genre, Language
+    ├── views/         # Vistas de listado, detalle y creación
+    ├── templates/     # Plantillas HTML
+    └── urls.py        # Rutas de la app
+```
 
-- Abre tu navegador y visita http://localhost:8000/ para ver la página principal de la librería.
-- Haz clic en los enlaces para navegar por las distintas secciones de la aplicación.
-- Usa el botón de iniciar sesión para acceder con tu usuario y contraseña.
-- Si eres superusuario, puedes acceder al panel de administración en http://localhost:8000/admin/ para gestionar los modelos de la aplicación.
+## Cómo ejecutarlo
 
-## Contribuir
+```bash
+git clone https://github.com/Victor050106/Library-with-Django.git
+cd Library-with-Django
+python -m venv venv
+source venv/bin/activate   # En Windows: venv\Scripts\activate
+pip install django
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
 
- Si quieres contribuir a este proyecto, puedes hacerlo de las siguientes formas:
+- Aplicación: http://localhost:8000/
+- Panel de administración: http://localhost:8000/admin/
 
-- Reportar errores o sugerir mejoras en la sección de issues.
-- Enviar pull requests con tus cambios o nuevas funcionalidades.
-- Escribir o mejorar la documentación del proyecto.
-- Compartir el proyecto con otros usuarios interesados.
+## Autor
 
-## Author
-
-- @Victor050106
-## Licencia
-
-Este proyecto está bajo la licencia MIT. Consulta el archivo LICENSE para más detalles.
+- [Victor Torres](https://github.com/Victor050106)
